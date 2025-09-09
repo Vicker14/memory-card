@@ -1,14 +1,45 @@
 h2 {
   font-size: calc(2 * var(--size-default));
-  margin: 0;
+  margin: 0 0 1rem;
+
+  z-index: 2;
+
+  text-shadow: var(--color-black) 0.2rem 0.2rem;
+  position: relative;
+}
+
+h2::before {
+  position: absolute;
+  width: calc(2 * var(--size-card));
+  height: 110%;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  content: '';
+  z-index: -1;
+  background-color: var(--color-secondary);
 }
 
 .card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: end;
   align-items: center;
+
+  position: relative;
 
   color: var(--color-primary);
   background-color: var(--color-dark);
+
+  overflow: hidden;
+}
+
+img.sprite {
+  position: absolute;
+  top: 50%;
+  transform: translate(0, -55%);
+  height: calc(9 * var(--size-default));
+  z-index: 1;
 }

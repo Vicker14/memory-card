@@ -15,10 +15,10 @@ header {
 
 h1 {
   margin: 0;
-  font-size: calc(3* var(--size-default));
+  font-size: calc(3 * var(--size-default));
 }
 
-img {
+img.pokeball {
   margin-left: calc(2 * var(--size-default));
   height: calc(3 * var(--size-default));
 }

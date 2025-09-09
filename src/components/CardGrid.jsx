@@ -1,31 +1,19 @@
 import '../styles/CardGrid.css'
 import Card from './Card'
 
-export default function CardGrid() {
-  const pokemon = [
-    'pikachu',
-    'charmander',
-    'bulbasaur',
-    'squirtle',
-    'jigglypuff',
-    'meowth',
-    'psyduck',
-    'snorlax',
-    'eevee',
-    'gengar',
-    'machamp',
-    'magikarp',
-    'alakazam',
-    'onix',
-    'mewtwo',
-  ]
+export default function CardGrid({ pokemonInfo }) {
   return (
-    <div className='container'>
-      <div className='card-grid'>
-        {pokemon.map(item => (
-          <Card key={item} name={item}/>
+    <div className="container">
+      <div className="card-grid">
+        {pokemonInfo.map((pokemon) => (
+          <Card
+            className="card"
+            key={pokemon.id}
+            name={pokemon.name}
+            sprite={pokemon.sprite}
+          />
         ))}
-      </div>      
+      </div>
     </div>
   )
 }
