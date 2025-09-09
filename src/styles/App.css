@@ -1,0 +1,24 @@
+header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+
+  box-sizing: border-box;
+  padding: calc(2 * var(--size-default));
+  margin-bottom: calc(4 * var(--size-default));
+
+  color: var(--color-black);
+  background-color: hsl(from var(--color-light) h s calc(l - 10));
+}
+
+h1 {
+  margin: 0;
+  font-size: calc(3* var(--size-default));
+}
+
+img {
+  margin-left: calc(2 * var(--size-default));
+  height: calc(3 * var(--size-default));
+}
