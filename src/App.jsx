@@ -42,7 +42,8 @@ export default function App() {
           results.map(item => ({
             id: item.id,
             name: item.name,
-            sprite: item.sprites.front_default
+            sprite: item.sprites.front_default,
+            selected: false
           }))
         )
       }
@@ -54,13 +55,26 @@ export default function App() {
     getPokemonSprites();
   }, []);
 
+  function shuffleArray(array) {
+    const shuffled = [...array];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  function handleCardClick() {
+    setPokemonInfo(prev => shuffleArray(prev));
+  }
+
   return (
     <>
       <header>
         <h1>Pokemon memory card game</h1>
-        <img className='pokeball' src="../public/pokeball.png" alt="pokeball image" />
+        <img className='pokeball' src="../pokeball.png" alt="pokeball image" />
       </header>
-      <CardGrid pokemonInfo={pokemonInfo}/>
+      <CardGrid pokemonInfo={pokemonInfo} onCardClick={handleCardClick}/>
     </>
   )
 }
