@@ -11,8 +11,7 @@ export default function CardGrid({ pokemonInfo, onCardClick }) {
             key={pokemon.id}
             name={pokemon.name}
             sprite={pokemon.sprite}
-            selected={pokemon.selected}
-            onClick={onCardClick}
+            onClick={() => onCardClick(pokemon.id)}
           />
         ))}
       </div>

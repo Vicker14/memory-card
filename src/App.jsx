@@ -24,6 +24,8 @@ export default function App() {
   ]
 
   const [pokemonInfo, setPokemonInfo] = useState([])
+  const [currentScore, setCurrentScore] = useState(0)
+  const [bestScore, setBestScore] = useState(0)
 
   useEffect(() => {
     async function getPokemonSprites() {
@@ -64,9 +66,29 @@ export default function App() {
     return shuffled
   }
 
-  function handleCardClick() {
-    setPokemonInfo((prev) => shuffleArray(prev))
+  function handleCardClick(id) {
+    setPokemonInfo((prev) => {
+      const clicked = prev.find((p) => p.id === id)
+
+      if (clicked.selected) {
+        setCurrentScore(0)
+        return shuffleArray(
+          prev.map((p) => ({ ...p, selected: false }))
+        )
+      } else {
+        setCurrentScore(currentScore + 1)
+        return shuffleArray(
+          prev.map((p) => (p.id === id ? { ...p, selected: true } : p))
+        )
+      }
+    })
   }
+
+  useEffect(() => {
+    if (currentScore > bestScore) {
+      setBestScore(currentScore)
+    }
+  }, [currentScore, bestScore])
 
   return (
     <>
@@ -75,7 +97,7 @@ export default function App() {
         <img className="pokeball" src="../pokeball.png" alt="pokeball image" />
       </header>
       <main>
-        <Scoreboard />
+        <Scoreboard currentScore={currentScore} bestScore={bestScore} />
         <CardGrid pokemonInfo={pokemonInfo} onCardClick={handleCardClick} />
       </main>
     </>
