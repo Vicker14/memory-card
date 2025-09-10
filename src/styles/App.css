@@ -7,7 +7,6 @@ header {
 
   box-sizing: border-box;
   padding: calc(2 * var(--size-default));
-  margin-bottom: calc(4 * var(--size-default));
 
   color: var(--color-black);
   background-color: hsl(from var(--color-light) h s calc(l - 10));
@@ -21,4 +20,12 @@ h1 {
 img.pokeball {
   margin-left: calc(2 * var(--size-default));
   height: calc(3 * var(--size-default));
+}
+
+main {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }

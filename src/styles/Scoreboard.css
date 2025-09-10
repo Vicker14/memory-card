@@ -1,0 +1,11 @@
+.scoreboard {
+  width: max(500px, 45%);
+  margin: var(--size-default) 0;
+
+  display: flex;
+  justify-content: space-between;
+
+  & h1 {
+    font-size: calc(2 * var(--size-default));
+  }
+}

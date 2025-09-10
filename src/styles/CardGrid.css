@@ -3,7 +3,7 @@
 }
 
 .container {
-  width: max(500px, 60%);
+  width: 800px;
 }
 
 .card-grid {
@@ -18,8 +18,7 @@
 }
 
 .card {
-  transition: transform 100ms ease-out ;
-
+  transition: transform 100ms ease-out;
 }
 
 .card:hover {

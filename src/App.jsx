@@ -1,6 +1,7 @@
 import './styles/App.css'
 import CardGrid from './components/CardGrid'
 import { useEffect, useState } from 'react'
+import Scoreboard from './components/Scoreboard'
 
 export default function App() {
   const pokemonNames = [
@@ -19,62 +20,64 @@ export default function App() {
     'alakazam',
     'onix',
     'mewtwo',
-    'arceus'
+    'arceus',
   ]
 
-  const [pokemonInfo, setPokemonInfo] = useState([]);
+  const [pokemonInfo, setPokemonInfo] = useState([])
 
   useEffect(() => {
     async function getPokemonSprites() {
       try {
-        
         // Generate the queries for each pokemon
-        const promises = pokemonNames.map(name => (
-          fetch(`https://pokeapi.co/api/v2/pokemon/${name}`)
-          .then(result => result.json())
-        ));
+        const promises = pokemonNames.map((name) =>
+          fetch(`https://pokeapi.co/api/v2/pokemon/${name}`).then((result) =>
+            result.json()
+          )
+        )
 
         // Wait for the queries to be resolved
-        const results = await Promise.all(promises);
+        const results = await Promise.all(promises)
 
         // Generate the array with the pokemon objects
         setPokemonInfo(
-          results.map(item => ({
+          results.map((item) => ({
             id: item.id,
             name: item.name,
             sprite: item.sprites.front_default,
-            selected: false
+            selected: false,
           }))
         )
+      } catch (e) {
+        console.error('Error while loading Pokemon:', e)
       }
-      catch (e) {
-        console.error("Error while loading Pokemon:", e)
-      }
-    };
+    }
 
-    getPokemonSprites();
-  }, []);
+    getPokemonSprites()
+  }, [])
 
   function shuffleArray(array) {
-    const shuffled = [...array];
+    const shuffled = [...array]
     for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
     }
-    return shuffled;
+    return shuffled
   }
 
   function handleCardClick() {
-    setPokemonInfo(prev => shuffleArray(prev));
+    setPokemonInfo((prev) => shuffleArray(prev))
   }
 
   return (
     <>
       <header>
         <h1>Pokemon memory card game</h1>
-        <img className='pokeball' src="../pokeball.png" alt="pokeball image" />
+        <img className="pokeball" src="../pokeball.png" alt="pokeball image" />
       </header>
-      <CardGrid pokemonInfo={pokemonInfo} onCardClick={handleCardClick}/>
+      <main>
+        <Scoreboard />
+        <CardGrid pokemonInfo={pokemonInfo} onCardClick={handleCardClick} />
+      </main>
     </>
   )
 }
